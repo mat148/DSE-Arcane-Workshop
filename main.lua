@@ -20,7 +20,7 @@ local function strength()
     local gear = dse.equipment() or {}
     local left, right = gear.left_hand, gear.right_hand
     local armed = (left and left.name == "Iron Sword") or (right and right.name == "Iron Sword")
-    return 5 + (get("upgrade") and 1 or 0) + (stage() == 4 and 3 or 0) + (armed and 2 or 0)
+    return 5 + (stage() == 4 and 3 or 0) + (armed and 2 or 0)
 end
 
 -- Declare on session.start, then update the same slots. Dredmor draws the
@@ -37,11 +37,12 @@ local function food()
     end
 end
 local function render()
+    local duration = get("upgrade") and 20 or 12
     local n, ward = charge(), dse.player().shield
     local a = companion()
     dse.ui.meter("energy", "Runes", n, 3)
     dse.ui.text("goal", objectives[stage()])
-    dse.ui.button("upgrade", get("upgrade") and "Ward improved" or "Improve ward (3)", not get("upgrade") and n == 3)
+    dse.ui.button("upgrade", get("upgrade") and "20-turn ward" or "Extend ward (3)", not get("upgrade") and n == 3)
     dse.ui.button("ally", a and "Mend guardian" or "Summon guardian", not get("busy") and (not a or a.hp < a.max_hp))
     dse.ui.button("food", get("gift") and "Provision claimed" or "Add serving (once)", not get("gift") and food() ~= nil)
     local info = " Runes " .. n .. "/3. Walk to recharge. " .. objectives[stage()]
@@ -50,9 +51,9 @@ local function render()
     end
     ability("guard", {
         name = "Raise Ward", icon = "ward", charges = n, capacity = 3,
-        description = "Spend 2 runes. Block up to " .. strength() .. " damage from one hit within 12 turns." .. info,
+        description = "Spend 2 runes. Block up to " .. strength() .. " damage from one hit within " .. duration .. " turns." .. info,
         enabled = not ward and n >= power.guard.cost,
-        action = "shield", amount = strength(), turns = 12
+        action = "shield", amount = strength(), turns = duration
     })
     ability("forge", {
         name = "Forge Iron Sword", icon = "forge", charges = n, capacity = 3,
@@ -190,6 +191,7 @@ on("ui.clicked", function(e)
     if e.id == "upgrade" and charge() == 3 and not get("upgrade") then
         set("upgrade", true)
         set("runes", 0)
+        dse.log("Next ward lasts 20 turns. Strength " .. strength())
     elseif e.id == "food" and not get("gift") then
         local i = food()
         if i and dse.adjust_stack(i.container, i.slot, 1) then set("gift", true) end
