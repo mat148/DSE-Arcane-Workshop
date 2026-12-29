@@ -2,8 +2,8 @@
   "api": 1,
   "id": "arcane-workshop",
   "name": "The Arcane Workshop",
-  "version": "1.0.1",
-  "author": "DSE",
+  "version": "1.0.2",
+  "author": "mat148",
   "description": "Walk to charge. Raise a ward, forge a sword and defeat a foe. Click the crystal to open a passage. Run alone with three free spell slots.",
   "permissions": [
     "ui.hotbar",
@@ -33,5 +33,6 @@
   ],
   "target_spells": [
     "Knitting Tissue"
-  ]
+  ],
+  "url": "https://github.com/mat148/DSE-Arcane-Workshop"
 }
