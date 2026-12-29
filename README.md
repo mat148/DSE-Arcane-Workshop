@@ -1,5 +1,11 @@
 # The Arcane Workshop 1.0.1
 
+The Arcane Workshop is a playable example for DSE mod developers. In this short quest, you charge runes, raise a ward and forge a sword to become a Master Smith. You can also summon a guardian and open a magical gate.
+
+Play through the quest, then follow the [code walkthrough](WALKTHROUGH.md) to see how one Lua script connects the HUD, hotbar, combat events and saved progress.
+
+## Play the quest
+
 Use Add ZIP in DSE 0.38 alpha, enable this mod alone and start monitoring at the main menu. Use a disposable character in windowed 1× mode with three empty spell slots. Enable combat details for attribution. Wait for native casting before summoning.
 
 1. Walk three tiles to fill the rune meter. Select Raise Ward on the spell bar and right-click in the dungeon. Recharge and repeat with Forge Iron Sword. Pick up and equip the sword for two extra points of protection on your next ward.
