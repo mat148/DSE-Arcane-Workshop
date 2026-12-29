@@ -1,4 +1,4 @@
-# The Arcane Workshop
+# The Arcane Workshop 1.0.1
 
 Use Add ZIP in DSE 0.38 alpha, enable this mod alone and start monitoring at the main menu. Use a disposable character in windowed 1× mode with three empty spell slots. Enable combat details for attribution. Wait for native casting before summoning.
 
@@ -12,3 +12,34 @@ Use Add ZIP in DSE 0.38 alpha, enable this mod alone and start monitoring at the
 Start with power and render for the three hotbar actions and HUD. The action.result handler spends runes after confirmation. The death handler checks kill attribution. The doorway section registers external PNGs, collision, proximity events and persistence. The last section handles HUD clicks and adaptive pursuit. Disable Smarter Monsters while testing this policy.
 
 The workshop uses stock spells and items. The gate can interrupt movement, so keep an adjacent tile free to reopen it. This demo does not edit terrain. See the separate Pocket Bookcases project for native XML recipes and storage.
+
+## Troubleshooting
+
+- **No new powers** — Free three spell slots and check Activity for registration. Reconnect with the mod enabled at the main menu.
+- **No gate** — Move into open space. Look for a placement message and check that all three PNGs accompany main.lua.
+- **No quest credit** — Check the current objective. Enable combat details and make the final hit yourself.
+- **No summon or heal** — Check native casting readiness, a free nearby tile or an injured companion in range.
+
+[Developer walkthrough](WALKTHROUGH.md) · [Lua API](https://github.com/mat148/DSE/blob/main/docs/MODDING.md)
+
+## Package from source
+
+Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
+
+**Windows PowerShell**
+
+```powershell
+Compress-Archive -Path dse.json, main.lua, README.md, bright.png, dim.png, open.png -DestinationPath Arcane-Workshop-1.0.1.zip
+```
+
+**macOS or Linux**
+
+```sh
+zip -X Arcane-Workshop-1.0.1.zip dse.json main.lua README.md bright.png dim.png open.png
+```
+
+In DSE select **Add ZIP**, choose `Arcane-Workshop-1.0.1.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/arcane-workshop` and refresh. Keep just one installation per ID.
+
+## Contributing
+
+Keep changes scoped to this mod. Explain any new permission in your pull request. Test a fresh installation and a save/reload cycle. Report the DSE and game versions, DLC, platform and observed behavior. Keep personal data and game files out of the repository. For problems shared by multiple mods, see the [DSE contribution guide](https://github.com/mat148/DSE/blob/main/CONTRIBUTING.md).
