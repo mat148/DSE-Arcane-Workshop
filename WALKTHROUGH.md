@@ -1,6 +1,6 @@
 # Follow the Workshop through main.lua
 
-Read [the script](main.lua) alongside [the manifest](dse.json). This is a playable integration example. For the smallest starting point use [Trail Counter](https://github.com/mat148/DSE-Starter).
+Read [the script](main.lua) alongside [the manifest](dse.json). This is a playable integration example. To create your own mod from a two-file template, use [DSE Starter](https://github.com/mat148/DSE-Starter).
 
 ## 1. Register the interface
 
