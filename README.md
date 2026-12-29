@@ -35,13 +35,13 @@ Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup a
 **Windows PowerShell**
 
 ```powershell
-Compress-Archive -Path dse.json, main.lua, README.md, bright.png, dim.png, open.png -DestinationPath Arcane-Workshop-1.0.1.zip
+Compress-Archive -Path dse.json, main.lua, README.md, LICENSE, bright.png, dim.png, open.png -DestinationPath Arcane-Workshop-1.0.1.zip
 ```
 
 **macOS or Linux**
 
 ```sh
-zip -X Arcane-Workshop-1.0.1.zip dse.json main.lua README.md bright.png dim.png open.png
+zip -X Arcane-Workshop-1.0.1.zip dse.json main.lua README.md LICENSE bright.png dim.png open.png
 ```
 
 In DSE select **Add ZIP**, choose `Arcane-Workshop-1.0.1.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/arcane-workshop` and refresh. Keep just one installation per ID.
@@ -49,3 +49,7 @@ In DSE select **Add ZIP**, choose `Arcane-Workshop-1.0.1.zip`, inspect **Details
 ## Contributing
 
 Keep changes scoped to this mod. Explain any new permission in your pull request. Test a fresh installation and a save/reload cycle. Report the DSE and game versions, DLC, platform and observed behavior. Keep personal data and game files out of the repository. For problems shared by multiple mods, see the [DSE contribution guide](https://github.com/mat148/DSE/blob/main/CONTRIBUTING.md).
+
+## License
+
+Original code and documentation are available under the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of the software. Artwork is excluded from this grant. Confirm permission before redistributing it. Dungeons of Dredmor and third-party materials remain subject to their own terms.
